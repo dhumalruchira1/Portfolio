@@ -1,0 +1,240 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(34px, 5vw, 72px);
+  align-items: start;
+}
+
+.about-main .section-head {
+  margin-bottom: 30px;
+}
+
+.about-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  line-height: 1.65;
+  color: #dbe2f8;
+}
+
+.about-body {
+  margin-top: 18px;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.about-interests {
+  margin-top: 30px;
+}
+
+.about-interests-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7c88aa;
+}
+
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.about-stat {
+  padding: 18px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(22, 29, 58, 0.6), rgba(9, 13, 28, 0.45));
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.about-stat:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  transform: translateY(-3px);
+}
+
+.about-stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(110deg, #e9edfb, #a5b4fc 70%, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-stat-label {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #8b96b6;
+}
+
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-card {
+  position: relative;
+  padding: 26px 24px;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.28), transparent 70%);
+}
+
+.about-card--accent {
+  background: linear-gradient(160deg, rgba(30, 27, 75, 0.7), rgba(9, 13, 28, 0.6));
+}
+
+.about-card-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border-radius: 13px;
+  color: #ddd6fe;
+  background: linear-gradient(140deg, rgba(139, 92, 246, 0.34), rgba(59, 130, 246, 0.24));
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.about-card-eyebrow {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #98a4c6;
+}
+
+.about-card-title {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #eef2ff;
+}
+
+.about-card-meta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cyan);
+}
+
+.about-card-text {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.placeholder-note {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: #7b87ab;
+  border-top: 1px dashed rgba(148, 163, 219, 0.22);
+  padding-top: 10px;
+}
+
+.about-explore {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.about-explore li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: #c3cce8;
+}
+
+.about-explore li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  transform: rotate(45deg);
+}
+
+.about-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.about-card-link:hover {
+  gap: 10px;
+  color: #e9d5ff;
+}
+
+.about-signature {
+  padding: 22px 24px;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid rgba(139, 92, 246, 0.7);
+  background: rgba(13, 18, 40, 0.42);
+}
+
+.about-signature p {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #cfd8f2;
+}
+
+.about-signature span {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: #8b96b6;
+}
+
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+}
