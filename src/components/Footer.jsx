@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="footer">
+    <footer id="outro" className="footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">

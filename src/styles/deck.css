@@ -1,0 +1,317 @@
+/* ---------------------------------------------------------------------------
+   Slide deck layout
+   Wide screens: one full-viewport slide per section, moved sideways.
+   Small screens (max-width: 900px): slides stack vertically and scroll normally.
+--------------------------------------------------------------------------- */
+
+.deck-mode,
+.deck-mode body {
+  height: 100%;
+  overflow: hidden;
+}
+
+.deck {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.deck-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.deck-slide {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.45) transparent;
+}
+
+.deck-slide::-webkit-scrollbar {
+  width: 6px;
+}
+
+.deck-slide::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.deck-slide::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+  border-radius: 999px;
+  border: 0;
+}
+
+.deck-slide > section,
+.deck-slide > footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  padding-top: 104px;
+  padding-bottom: 100px;
+}
+
+/* Tighten the vertical rhythm so each slide fits a typical laptop screen */
+.deck .eyebrow {
+  margin-bottom: 12px;
+}
+
+.deck .section-head {
+  max-width: 720px;
+  margin-bottom: clamp(24px, 3.6vh, 42px);
+}
+
+.deck .section-title {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+}
+
+.deck .section-sub {
+  margin-top: 14px;
+}
+
+/* Hero slide */
+.deck .hero-inner {
+  min-height: 0;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.deck .hero-title {
+  font-size: clamp(2.3rem, 4.9vw, 4rem);
+}
+
+.deck .hero-visual {
+  max-width: min(480px, 54vh);
+}
+
+.deck .hero-scroll {
+  margin-top: 26px;
+}
+
+.deck .hero-scroll-icon {
+  transform: rotate(45deg);
+  animation: deck-nudge 2.2s ease-in-out infinite;
+}
+
+/* Closing slide */
+.deck-slide--outro > .footer {
+  margin-top: 0;
+  border-top: 0;
+  background: transparent;
+}
+
+/* Controls: dots on the right, arrows + counter bottom right */
+.deck-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.deck-dots {
+  position: absolute;
+  top: 50%;
+  right: 22px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.deck-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  color: #7783a3;
+}
+
+.deck-dot-mark {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.5);
+  background: rgba(15, 21, 44, 0.7);
+  transition: width 0.3s ease, background 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.deck-dot:hover .deck-dot-mark {
+  border-color: var(--cyan);
+}
+
+.deck-dot.is-active .deck-dot-mark {
+  width: 26px;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.55);
+}
+
+.deck-dot-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.deck-dot:hover .deck-dot-label,
+.deck-dot.is-active .deck-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+  color: #dbe4ff;
+}
+
+.deck-nav {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.deck-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: #7f8bab;
+}
+
+.deck-count strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e9edfb;
+}
+
+.deck-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 219, 0.22);
+  background: rgba(14, 19, 40, 0.8);
+  color: #dfe6ff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.deck-arrow:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.6);
+  background: rgba(30, 27, 75, 0.92);
+  transform: translateY(-2px);
+}
+
+.deck-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@keyframes deck-nudge {
+  0%,
+  100% {
+    transform: rotate(45deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(45deg) translate3d(4px, 0, 0);
+  }
+}
+
+@media (max-width: 1180px) {
+  .deck-slide > section,
+  .deck-slide > footer {
+    padding-right: 44px;
+  }
+
+  .deck-dot-label {
+    display: none;
+  }
+
+  .deck-dots {
+    right: 14px;
+  }
+
+  .deck-nav {
+    right: 14px;
+  }
+}
+
+@media (max-height: 640px) {
+  .deck-slide > section,
+  .deck-slide > footer {
+    padding-top: 92px;
+    padding-bottom: 84px;
+  }
+
+  .deck .section-head {
+    margin-bottom: 20px;
+  }
+}
+
+/* Stacked, normally scrolling layout on small screens */
+@media (max-width: 900px) {
+  .deck {
+    position: static;
+    overflow: visible;
+  }
+
+  .deck-track {
+    flex-direction: column;
+    height: auto;
+    transform: none !important;
+  }
+
+  .deck-slide {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .deck-slide > section,
+  .deck-slide > footer {
+    min-height: 0;
+    padding-top: clamp(60px, 9vw, 96px);
+    padding-bottom: clamp(48px, 8vw, 84px);
+  }
+
+  .deck-slide > .hero {
+    padding-top: 108px;
+    padding-bottom: 56px;
+  }
+
+  .deck .hero-visual {
+    max-width: 340px;
+  }
+
+  .deck .hero-scroll {
+    display: none;
+  }
+
+  .deck-slide--outro > .footer {
+    padding-top: 48px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(9, 13, 28, 0.35), rgba(4, 5, 12, 0.85));
+  }
+}

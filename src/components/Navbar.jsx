@@ -2,55 +2,45 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navLinks, profile } from '../data/portfolio'
+import { useDeck } from '../deck-context'
 import '../styles/navbar.css'
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('home')
+  const deck = useDeck()
+  const active = deck?.activeId ?? 'home'
+
+  const goTo = (id) => (event) => {
+    event.preventDefault()
+    setOpen(false)
+    deck?.go(id)
+  }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.getElementById(link.id))
-      .filter(Boolean)
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      { rootMargin: '-42% 0px -52% 0px', threshold: 0 },
-    )
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
     const onKey = (event) => {
       if (event.key === 'Escape') setOpen(false)
     }
     window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
     }
   }, [open])
 
   return (
     <>
-      <header className={`nav-shell ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className="nav-shell">
         <nav className="nav container" aria-label="Primary">
-          <a className="nav-logo" href="#home" aria-label={`${profile.name} — home`}>
+          <a
+            className="nav-logo"
+            href="#home"
+            aria-label={`${profile.name} — home`}
+            onClick={goTo('home')}
+          >
             <span className="nav-logo-mark">{profile.initials}</span>
             <span className="nav-logo-text">
               {profile.firstName}
@@ -64,7 +54,8 @@ export default function Navbar() {
                 <a
                   href={`#${link.id}`}
                   className={active === link.id ? 'is-active' : ''}
-                  onClick={() => setActive(link.id)}
+                  aria-current={active === link.id ? 'page' : undefined}
+                  onClick={goTo(link.id)}
                 >
                   {link.label}
                 </a>
@@ -73,7 +64,7 @@ export default function Navbar() {
           </ul>
 
           <div className="nav-actions">
-            <a className="nav-cta" href="#contact">
+            <a className="nav-cta" href="#contact" onClick={goTo('contact')}>
               Let&apos;s talk
               <ArrowUpRight size={16} strokeWidth={2.2} />
             </a>
@@ -117,7 +108,8 @@ export default function Navbar() {
                   <a
                     href={`#${link.id}`}
                     className={active === link.id ? 'is-active' : ''}
-                    onClick={() => setOpen(false)}
+                    aria-current={active === link.id ? 'page' : undefined}
+                    onClick={goTo(link.id)}
                   >
                     <span className="mobile-index">0{index + 1}</span>
                     {link.label}
@@ -128,7 +120,7 @@ export default function Navbar() {
             <a
               className="btn btn--primary mobile-cta"
               href="#contact"
-              onClick={() => setOpen(false)}
+              onClick={goTo('contact')}
             >
               Start a conversation
               <ArrowUpRight size={17} />
