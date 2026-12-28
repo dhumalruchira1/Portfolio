@@ -159,6 +159,9 @@ export default function Deck() {
       }
 
       const key = event.key
+      if (key === ' ' && target instanceof Element && target.closest('button, a, [role="button"], [role="tab"]')) {
+        return
+      }
       if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown' || (key === ' ' && !event.shiftKey)) {
         event.preventDefault()
         step(1)
