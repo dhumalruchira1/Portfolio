@@ -17,8 +17,7 @@ export const profile = {
     'MCA student and aspiring full stack developer who loves turning ideas into fast, accessible and thoughtfully designed web applications. I enjoy building end-to-end products while exploring artificial intelligence, machine learning and cloud computing.',
   // TODO: drop your PDF into /public and set the path, e.g. '/Ruchira-Dhumal-Resume.pdf'
   resumeUrl: '',
-  // TODO: add your email address
-  email: '',
+  email: 'ruchiradhumal2@gmail.com',
   // TODO: add your city / country
   location: '',
   // TODO: add your profile URLs
