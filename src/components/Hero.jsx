@@ -9,7 +9,7 @@ import {
   Download,
 } from 'lucide-react'
 import useTypewriter from '../hooks/useTypewriter'
-import HeroScene from './HeroScene'
+import LazyHeroScene from './LazyHeroScene'
 import SocialLinks from './SocialLinks'
 import { profile } from '../data/portfolio'
 import '../styles/hero.css'
@@ -145,7 +145,7 @@ export default function Hero() {
         >
           <div className="hero-visual-glow" aria-hidden="true" />
           <div className="hero-scene" aria-hidden="true">
-            <HeroScene />
+            <LazyHeroScene />
           </div>
           <div className="hero-frame" aria-hidden="true" />
           <motion.span
