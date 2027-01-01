@@ -30,8 +30,14 @@ const LOCK_MS = 900
 const WHEEL_THRESHOLD = 48
 const clamp = (value) => Math.min(SLIDES.length - 1, Math.max(0, value))
 
+const slideIndexFromHash = () => {
+  const id = decodeURIComponent(window.location.hash.slice(1))
+  const found = SLIDES.findIndex((slide) => slide.id === id)
+  return found < 0 ? 0 : found
+}
+
 export default function Deck() {
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(slideIndexFromHash)
   const [compact, setCompact] = useState(() => window.matchMedia(COMPACT_QUERY).matches)
   const [viewportWidth, setViewportWidth] = useState(() => window.innerWidth)
 
@@ -60,6 +66,44 @@ export default function Deck() {
   }, [compact])
 
   useEffect(() => () => window.clearTimeout(lockTimer.current), [])
+
+  // Keep the URL hash in sync with the active slide so links and Back work
+  useEffect(() => {
+    const id = SLIDES[index].id
+    const current = decodeURIComponent(window.location.hash.slice(1))
+    if (current === id) return
+    if (!window.location.hash && index === 0) return
+    window.history.pushState(null, '', `#${id}`)
+  }, [index])
+
+  // Follow browser history and manual hash changes
+  useEffect(() => {
+    const syncFromHash = () => {
+      const next = slideIndexFromHash()
+      setIndex(next)
+      if (compact) {
+        document.getElementById(SLIDES[next].id)?.scrollIntoView({ block: 'start' })
+      }
+    }
+
+    window.addEventListener('popstate', syncFromHash)
+    window.addEventListener('hashchange', syncFromHash)
+    return () => {
+      window.removeEventListener('popstate', syncFromHash)
+      window.removeEventListener('hashchange', syncFromHash)
+    }
+  }, [compact])
+
+  // On small screens, open the slide named in the URL on first load
+  useEffect(() => {
+    if (!compact || !window.location.hash) return
+    const next = slideIndexFromHash()
+    if (next > 0) {
+      document.getElementById(SLIDES[next].id)?.scrollIntoView({ block: 'start' })
+    }
+    // Runs only once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const lock = useCallback(() => {
     lockRef.current = true
