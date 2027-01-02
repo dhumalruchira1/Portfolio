@@ -308,8 +308,16 @@ export default function Deck() {
           ))}
         </motion.div>
 
-        {!compact && (
-          <div className="deck-controls">
+        <div className={`deck-controls ${compact ? 'deck-controls--compact' : ''}`}>
+          {!compact && index === 0 && (
+            <p className="deck-hint" aria-hidden="true">
+              <span className="deck-hint-key">←</span>
+              <span className="deck-hint-key">→</span>
+              Scroll or use arrow keys to move between slides
+            </p>
+          )}
+
+          {!compact && (
             <div className="deck-dots" role="tablist" aria-label="Slides">
               {SLIDES.map((slide, i) => (
                 <button
@@ -326,33 +334,33 @@ export default function Deck() {
                 </button>
               ))}
             </div>
+          )}
 
-            <div className="deck-nav">
-              <span className="deck-count" aria-hidden="true">
-                <strong>0{index + 1}</strong>
-                <span>/ 0{SLIDES.length}</span>
-              </span>
-              <button
-                type="button"
-                className="deck-arrow"
-                onClick={() => step(-1)}
-                disabled={index === 0}
-                aria-label="Previous slide"
-              >
-                <ArrowLeft size={17} />
-              </button>
-              <button
-                type="button"
-                className="deck-arrow"
-                onClick={() => step(1)}
-                disabled={index === SLIDES.length - 1}
-                aria-label="Next slide"
-              >
-                <ArrowRight size={17} />
-              </button>
-            </div>
+          <div className="deck-nav">
+            <span className="deck-count" aria-hidden="true">
+              <strong>0{index + 1}</strong>
+              <span>/ 0{SLIDES.length}</span>
+            </span>
+            <button
+              type="button"
+              className="deck-arrow"
+              onClick={() => (compact ? go(index - 1) : step(-1))}
+              disabled={index === 0}
+              aria-label="Previous section"
+            >
+              <ArrowLeft size={17} />
+            </button>
+            <button
+              type="button"
+              className="deck-arrow"
+              onClick={() => (compact ? go(index + 1) : step(1))}
+              disabled={index === SLIDES.length - 1}
+              aria-label="Next section"
+            >
+              <ArrowRight size={17} />
+            </button>
           </div>
-        )}
+        </div>
       </main>
       {compact && <BackToTop />}
     </DeckContext.Provider>
